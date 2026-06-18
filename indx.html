@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TulipeRouge69 — Tous mes projets</title>
+<meta name="description" content="Découvre tous les sites créés par TulipeRouge69 : visualiseur festival, stream, expériences 3D, jeu de DJ et boutiques de miniatures.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23FF5A5F%22/><circle cx=%2250%22 cy=%2250%22 r=%2222%22 fill=%22%23FFE66D%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1A1530;
+    --bg-soft:#241D40;
+    --text:#FBF6EE;
+    --muted:#B8AFD9;
+    --pink:#FF5A8A;
+    --yellow:#FFD23F;
+    --teal:#3FE0C5;
+    --blue:#5B8DEF;
+    --orange:#FF7A45;
+    --purple:#B98BFF;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(255,90,138,0.12), transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(63,224,197,0.10), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(91,141,239,0.10), transparent 45%);
+    color:var(--text);
+    font-family:'Nunito', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1, h2, h3, .display{
+    font-family:'Baloo 2', sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  :focus-visible{ outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px; }
+
+  /* ---------- Confetti floating shapes ---------- */
+  .floaty{
+    position:fixed;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.5;
+  }
+  .floaty svg{ width:100%; height:100%; }
+  .f1{ top:8%; left:4%; width:46px; animation: drift 9s ease-in-out infinite; }
+  .f2{ top:60%; left:2%; width:34px; animation: drift 7s ease-in-out infinite 1s; }
+  .f3{ top:14%; right:6%; width:54px; animation: drift 10s ease-in-out infinite 0.5s; }
+  .f4{ top:75%; right:8%; width:30px; animation: drift 6.5s ease-in-out infinite 2s; }
+  @keyframes drift{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-22px) rotate(12deg); }
+  }
+  @media (max-width:800px){ .floaty{ display:none; } }
+
+  /* ---------- Topbar ---------- */
+  .topbar{
+    position:relative;
+    z-index:10;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 28px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:19px;
+  }
+  .brand-badge{
+    width:34px; height:34px;
+    border-radius:10px;
+    background:var(--pink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    transform:rotate(-6deg);
+    box-shadow:0 4px 0 rgba(0,0,0,0.18);
+  }
+  .topbar-links{
+    display:flex;
+    gap:10px;
+  }
+  .pill-link{
+    font-size:13px;
+    font-weight:700;
+    padding:9px 16px;
+    border-radius:999px;
+    background:var(--bg-soft);
+    border:2px solid rgba(255,255,255,0.08);
+    transition:transform 0.18s ease, background 0.18s ease;
+  }
+  .pill-link:hover{
+    transform:translateY(-2px);
+    background:var(--pink);
+  }
+  @media (max-width:640px){ .topbar-links{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    z-index:10;
+    max-width:880px;
+    margin:0 auto;
+    padding:50px 28px 70px;
+    text-align:center;
+  }
+  .hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--bg-soft);
+    border:2px dashed rgba(255,255,255,0.18);
+    padding:8px 18px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:13px;
+    color:var(--yellow);
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(38px, 7vw, 64px);
+    font-weight:800;
+    margin:0 0 18px;
+    line-height:1.08;
+  }
+  .hero h1 .wiggle{
+    display:inline-block;
+    color:var(--pink);
+    transform:rotate(-3deg);
+  }
+  .hero h1 .underline-it{
+    position:relative;
+    color:var(--yellow);
+  }
+  .hero p.lede{
+    font-size:18px;
+    color:var(--muted);
+    max-width:520px;
+    margin:0 auto 32px;
+  }
+  .scroll-cue{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    font-weight:700;
+    font-size:13px;
+    color:var(--muted);
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(6px); } }
+
+  /* ---------- Grid of project cards ---------- */
+  .grid-wrap{
+    position:relative;
+    z-index:10;
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 28px 100px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:26px;
+  }
+  @media (max-width:760px){
+    .grid{ grid-template-columns:1fr; }
+  }
+  .card.featured{ grid-column:1 / -1; }
+
+  .card{
+    position:relative;
+    border-radius:28px;
+    padding:30px;
+    overflow:hidden;
+    isolation:isolate;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
+    box-shadow:0 10px 0 rgba(0,0,0,0.18);
+  }
+  .card:hover{
+    transform:translateY(-8px) rotate(-0.6deg);
+    box-shadow:0 18px 0 rgba(0,0,0,0.2);
+  }
+  .card:nth-child(even):hover{
+    transform:translateY(-8px) rotate(0.6deg);
+  }
+
+  .card-link{
+    position:absolute;
+    inset:0;
+    z-index:5;
+  }
+
+  .rank-badge{
+    position:absolute;
+    top:22px;
+    right:22px;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:rgba(0,0,0,0.22);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    z-index:2;
+  }
+
+  .stage{
+    position:relative;
+    height:170px;
+    border-radius:18px;
+    background:rgba(0,0,0,0.16);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .card.featured .stage{ height:220px; }
+  .stage svg{ width:100%; height:100%; }
+
+  .chip-row{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .chip{
+    font-size:12px;
+    font-weight:700;
+    padding:5px 12px;
+    border-radius:999px;
+    background:rgba(0,0,0,0.2);
+  }
+
+  .card h3{
+    font-size:26px;
+    font-weight:700;
+    margin:0 0 8px;
+  }
+  .card.featured h3{ font-size:32px; }
+  .card p{
+    margin:0 0 18px;
+    font-size:15px;
+    opacity:0.92;
+  }
+
+  .go-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(0,0,0,0.22);
+    padding:11px 20px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14px;
+    position:relative;
+    z-index:6;
+    transition: gap 0.2s ease, background 0.2s ease;
+  }
+  .card:hover .go-btn{ gap:13px; background:rgba(0,0,0,0.32); }
+  .go-btn .arrow{ transition:transform 0.25s ease; }
+  .card:hover .go-btn .arrow{ transform:translateX(3px); }
+
+  /* card color themes */
+  .theme-pink{ background:linear-gradient(155deg, #FF5A8A, #FF7A6E); color:#3A0F22; }
+  .theme-yellow{ background:linear-gradient(155deg, #FFD23F, #FFB23F); color:#3A2700; }
+  .theme-teal{ background:linear-gradient(155deg, #3FE0C5, #29B6D8); color:#06342E; }
+  .theme-blue{ background:linear-gradient(155deg, #5B8DEF, #7A6BF0); color:#0E1A4A; }
+  .theme-orange{ background:linear-gradient(155deg, #FF7A45, #FF5E7A); color:#421607; }
+  .theme-purple{ background:linear-gradient(155deg, #B98BFF, #6B5BEF); color:#1C0F4A; }
+
+  .theme-pink .chip, .theme-yellow .chip, .theme-teal .chip, .theme-blue .chip, .theme-orange .chip, .theme-purple .chip{
+    color:inherit;
+  }
+
+  /* ---------- per-project mini animations ---------- */
+  .spin-record{ transform-origin:50% 50%; animation: spinslow 5s linear infinite; }
+  @keyframes spinslow{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+
+  .bob-window{ animation: bobwin 3.2s ease-in-out infinite; transform-origin:center; }
+  .bob-window.w2{ animation-delay:0.5s; }
+  .bob-window.w3{ animation-delay:1s; }
+  @keyframes bobwin{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-8px) rotate(3deg); } }
+
+  .wheel-spin{ transform-origin:50% 50%; animation: spinslow 3s linear infinite; }
+
+  .bounce-car{ animation: bouncecar 1.4s ease-in-out infinite; }
+  @keyframes bouncecar{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+
+  .twinkle{ animation: twinkle 1.6s ease-in-out infinite; transform-origin:center; }
+  .twinkle.t2{ animation-delay:0.4s; }
+  .twinkle.t3{ animation-delay:0.8s; }
+  @keyframes twinkle{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.35; transform:scale(0.7); } }
+
+  .pulse-heart{ animation:pulseheart 1.5s ease-in-out infinite; transform-origin:center; }
+  @keyframes pulseheart{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.18); } }
+
+  .wave-bars rect{ animation: wavebar 1s ease-in-out infinite; transform-origin:bottom; }
+  .wave-bars rect:nth-child(2){ animation-delay:0.12s; }
+  .wave-bars rect:nth-child(3){ animation-delay:0.24s; }
+  .wave-bars rect:nth-child(4){ animation-delay:0.36s; }
+  @keyframes wavebar{ 0%,100%{ transform:scaleY(0.35); } 50%{ transform:scaleY(1); } }
+
+  /* festival laser beams */
+  .laser{ animation: laserSweep 2.2s ease-in-out infinite; transform-origin:bottom center; }
+  .laser.l2{ animation-delay:0.3s; }
+  .laser.l3{ animation-delay:0.6s; }
+  .laser.l4{ animation-delay:0.9s; }
+  @keyframes laserSweep{
+    0%,100%{ transform:rotate(-22deg); opacity:0.55; }
+    50%{ transform:rotate(22deg); opacity:1; }
+  }
+  .strobe-dot{ animation: strobe 0.9s steps(2) infinite; }
+  .strobe-dot.s2{ animation-delay:0.3s; }
+  .strobe-dot.s3{ animation-delay:0.6s; }
+  @keyframes strobe{ 0%,49%{ opacity:1; } 50%,100%{ opacity:0.15; } }
+
+  /* ---------- Footer ---------- */
+  footer{
+    position:relative;
+    z-index:10;
+    padding:40px 28px 56px;
+    text-align:center;
+  }
+  .footer-card{
+    max-width:560px;
+    margin:0 auto;
+    background:var(--bg-soft);
+    border-radius:24px;
+    padding:32px;
+    border:2px dashed rgba(255,255,255,0.12);
+  }
+  footer h2{
+    font-size:24px;
+    margin:0 0 10px;
+  }
+  footer p{
+    color:var(--muted);
+    margin:0 0 22px;
+    font-size:15px;
+  }
+  .footer-links{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .footer-links a{
+    font-weight:700;
+    font-size:13px;
+    padding:10px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.06);
+    transition:transform 0.18s ease, background 0.18s ease;
+  }
+  .footer-links a:hover{
+    transform:translateY(-2px);
+    background:var(--pink);
+  }
+  .copyright{
+    margin-top:28px;
+    font-size:12px;
+    color:var(--muted);
+    opacity:0.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="floaty f1" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FF5A8A"/></svg></div>
+<div class="floaty f2" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="8" fill="#3FE0C5"/></svg></div>
+<div class="floaty f3" aria-hidden="true"><svg viewBox="0 0 40 40"><polygon points="20,3 37,32 3,32" fill="#FFD23F"/></svg></div>
+<div class="floaty f4" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#B98BFF"/></svg></div>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="brand-badge">🌷</span>
+    TulipeRouge69
+  </div>
+  <div class="topbar-links">
+    <a class="pill-link" href="https://www.twitch.tv/slyx_0n" target="_blank" rel="noopener">Twitch</a>
+    <a class="pill-link" href="https://discord.gg/TkFr4v7b" target="_blank" rel="noopener">Discord</a>
+  </div>
+</div>
+
+<section class="hero">
+  <span class="hero-badge">✨ 6 projets à explorer</span>
+  <h1>Bienvenue dans mon <span class="wiggle">labo</span> à <span class="underline-it">idées</span> !</h1>
+  <p class="lede">Une page, six créations : un visualiseur de festival, du stream, des bidouilles en 3D, un jeu de DJ et des boutiques de petites voitures. Clique sur une carte pour aller voir !</p>
+  <span class="scroll-cue">Défile pour découvrir ↓</span>
+</section>
+
+<div class="grid-wrap">
+  <div class="grid">
+
+    <!-- 1. Festival Visualizer - featured -->
+    <article class="card featured theme-purple">
+      <a class="card-link" href="https://tuliperouge69.github.io/FESTIVAL-VISUALIZER/" target="_blank" rel="noopener" aria-label="Ouvrir Festival Visualizer"></a>
+      <span class="rank-badge">★</span>
+      <div class="stage">
+        <svg viewBox="0 0 300 220" aria-hidden="true">
+          <rect class="laser l1" x="148" y="40" width="4" height="130" fill="#FFD23F"/>
+          <rect class="laser l2" x="148" y="40" width="4" height="130" fill="#FF5A8A"/>
+          <rect class="laser l3" x="148" y="40" width="4" height="130" fill="#3FE0C5"/>
+          <rect class="laser l4" x="148" y="40" width="4" height="130" fill="#FFFFFF"/>
+          <circle class="strobe-dot s1" cx="70" cy="50" r="6" fill="#FFD23F"/>
+          <circle class="strobe-dot s2" cx="230" cy="55" r="6" fill="#FF5A8A"/>
+          <circle class="strobe-dot s3" cx="150" cy="35" r="7" fill="#FFFFFF"/>
+          <g class="wave-bars">
+            <rect x="90" y="150" width="10" height="34" rx="3" fill="rgba(255,255,255,0.5)"/>
+            <rect x="110" y="135" width="10" height="49" rx="3" fill="rgba(255,255,255,0.5)"/>
+            <rect x="180" y="140" width="10" height="44" rx="3" fill="rgba(255,255,255,0.5)"/>
+            <rect x="200" y="125" width="10" height="59" rx="3" fill="rgba(255,255,255,0.5)"/>
+          </g>
+          <text x="150" y="195" text-anchor="middle" font-size="22">🎪</text>
+        </svg>
+      </div>
+      <div class="chip-row">
+        <span class="chip">🔥 Le préféré</span>
+        <span class="chip">Réagit à la musique</span>
+      </div>
+      <h3>Festival Visualizer</h3>
+      <p>Un spectacle de lumières et de lasers qui réagit au son en direct (micro ou musique) : barres, cercles, vagues, scène immersive... un vrai festival dans ton écran.</p>
+      <span class="go-btn">Lancer le show <span class="arrow">→</span></span>
+    </article>
+
+    <!-- 2. Slyx_0n -->
+    <article class="card theme-pink">
+      <a class="card-link" href="https://tuliperouge69.github.io/Slyx_0n/" target="_blank" rel="noopener" aria-label="Ouvrir TulipeRouge69"></a>
+      <span class="rank-badge">2</span>
+      <div class="stage">
+        <svg viewBox="0 0 300 170" aria-hidden="true">
+          <circle cx="150" cy="85" r="54" fill="rgba(255,255,255,0.18)"/>
+          <circle class="pulse-heart" cx="150" cy="85" r="32" fill="rgba(255,255,255,0.35)"/>
+          <text x="150" y="98" text-anchor="middle" font-size="34">🎮</text>
+          <circle class="twinkle t1" cx="75" cy="45" r="5" fill="#FFE66D"/>
+          <circle class="twinkle t2" cx="228" cy="55" r="6" fill="#FFFFFF"/>
+          <circle class="twinkle t3" cx="215" cy="135" r="4" fill="#FFE66D"/>
+        </svg>
+      </div>
+      <div class="chip-row">
+        <span class="chip">🔴 En direct</span>
+      </div>
+      <h3>Slyx_0n</h3>
+      <p>Ma page principale : tout savoir sur mes streams, mes horaires, et tous mes réseaux au même endroit.</p>
+      <span class="go-btn">Découvrir <span class="arrow">→</span></span>
+    </article>
+
+    <!-- 3. Multiple-window -->
+    <article class="card theme-blue">
+      <a class="card-link" href="https://tuliperouge69.github.io/Multiple-window/" target="_blank" rel="noopener" aria-label="Ouvrir Multiple-window"></a>
+      <span class="rank-badge">3</span>
+      <div class="stage">
+        <svg viewBox="0 0 300 170" aria-hidden="true">
+          <rect class="bob-window w1" x="40" y="70" width="64" height="48" rx="8" fill="rgba(255,255,255,0.25)"/>
+          <rect class="bob-window w2" x="118" y="40" width="64" height="48" rx="8" fill="rgba(255,255,255,0.4)"/>
+          <rect class="bob-window w3" x="196" y="80" width="64" height="48" rx="8" fill="rgba(255,255,255,0.25)"/>
+          <text x="72" y="100" text-anchor="middle" font-size="22">🪟</text>
+          <text x="150" y="70" text-anchor="middle" font-size="22">✨</text>
+          <text x="228" y="110" text-anchor="middle" font-size="22">🪟</text>
+        </svg>
+      </div>
+      <div class="chip-row">
+        <span class="chip">🧪 Bidouille</span>
+      </div>
+      <h3>Multiple-window</h3>
+      <p>Une scène magique en 3D qui se répartit sur plusieurs fenêtres ouvertes en même temps. Ouvre-en deux ou trois pour voir l'effet !</p>
+      <span class="go-btn">Essayer <span class="arrow">→</span></span>
+    </article>
+
+    <!-- 4. SpinLab -->
+    <article class="card theme-yellow">
+      <a class="card-link" href="https://tuliperouge69.github.io/SpinLab/" target="_blank" rel="noopener" aria-label="Ouvrir SpinLab"></a>
+      <span class="rank-badge">4</span>
+      <div class="stage">
+        <svg viewBox="0 0 300 170" aria-hidden="true">
+          <g class="spin-record">
+            <circle cx="150" cy="85" r="58" fill="rgba(0,0,0,0.55)"/>
+            <circle cx="150" cy="85" r="42" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+            <circle cx="150" cy="85" r="28" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+            <circle cx="150" cy="85" r="10" fill="#FF5A8A"/>
+          </g>
+          <g class="wave-bars">
+            <rect x="60" y="120" width="8" height="26" rx="3" fill="rgba(0,0,0,0.4)"/>
+            <rect x="76" y="110" width="8" height="36" rx="3" fill="rgba(0,0,0,0.4)"/>
+            <rect x="216" y="115" width="8" height="31" rx="3" fill="rgba(0,0,0,0.4)"/>
+            <rect x="232" y="105" width="8" height="41" rx="3" fill="rgba(0,0,0,0.4)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="chip-row">
+        <span class="chip">🎧 Jouable</span>
+      </div>
+      <h3>SpinLab</h3>
+      <p>Apprends à mixer comme un DJ : platines virtuelles, scratch, BPM et cours pas à pas pour devenir un pro des decks.</p>
+      <span class="go-btn">Mixer <span class="arrow">→</span></span>
+    </article>
+
+    <!-- 5. MiniaAuto -->
+    <article class="card theme-teal">
+      <a class="card-link" href="https://tuliperouge69.github.io/MiniaAuto/" target="_blank" rel="noopener" aria-label="Ouvrir MiniaAuto"></a>
+      <span class="rank-badge">5</span>
+      <div class="stage">
+        <svg viewBox="0 0 300 170" aria-hidden="true">
+          <g class="bounce-car">
+            <rect x="90" y="80" width="120" height="32" rx="10" fill="rgba(0,0,0,0.35)"/>
+            <path d="M105 80 L120 55 Q126 50 136 50 L164 50 Q174 50 180 55 L195 80 Z" fill="rgba(0,0,0,0.35)"/>
+            <circle class="wheel-spin" cx="118" cy="114" r="14" fill="rgba(0,0,0,0.5)"/>
+            <circle class="wheel-spin" cx="182" cy="114" r="14" fill="rgba(0,0,0,0.5)"/>
+          </g>
+          <text x="150" y="40" text-anchor="middle" font-size="22">🏎️</text>
+        </svg>
+      </div>
+      <div class="chip-row">
+        <span class="chip">🛒 Boutique</span>
+      </div>
+      <h3>MiniaAuto</h3>
+      <p>Une boutique de voitures miniatures 1/32 ultra détaillées : Ferrari, Porsche et autres bolides à collectionner.</p>
+      <span class="go-btn">Visiter <span class="arrow">→</span></span>
+    </article>
+
+    <!-- 6. Scale Garage -->
+    <article class="card theme-orange">
+      <a class="card-link" href="https://tuliperouge69.github.io/Scale-Garage/" target="_blank" rel="noopener" aria-label="Ouvrir Scale Garage"></a>
+      <span class="rank-badge">6</span>
+      <div class="stage">
+        <svg viewBox="0 0 300 170" aria-hidden="true">
+          <g class="bounce-car">
+            <rect x="85" y="82" width="130" height="30" rx="10" fill="rgba(0,0,0,0.3)"/>
+            <path d="M100 82 L114 58 Q120 52 130 52 L170 52 Q180 52 186 58 L200 82 Z" fill="rgba(0,0,0,0.3)"/>
+            <circle class="wheel-spin" cx="115" cy="114" r="13" fill="rgba(0,0,0,0.45)"/>
+            <circle class="wheel-spin" cx="185" cy="114" r="13" fill="rgba(0,0,0,0.45)"/>
+          </g>
+          <text x="150" y="38" text-anchor="middle" font-size="22">🔧</text>
+        </svg>
+      </div>
+      <div class="chip-row">
+        <span class="chip">🛒 Boutique</span>
+      </div>
+      <h3>Scale Garage</h3>
+      <p>Mon premier garage virtuel : des modèles comme l'Audi RS6 ou la Porsche 911 GT3 RS, prêts à rejoindre ta collection.</p>
+      <span class="go-btn">Visiter <span class="arrow">→</span></span>
+    </article>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-card">
+    <h2>On reste connectés ? 👋</h2>
+    <p>Retrouve-moi en direct ou rejoins la communauté pour suivre les prochaines créations.</p>
+    <div class="footer-links">
+      <a href="https://www.twitch.tv/slyx_0n" target="_blank" rel="noopener">Twitch</a>
+      <a href="https://discord.gg/TkFr4v7b" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.youtube.com/@Slyx_0n" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/TulipeRouge69" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+  <p class="copyright">© 2026 TulipeRouge69 — fait avec ❤️ et beaucoup de café</p>
+</footer>
+
+</body>
+</html>
